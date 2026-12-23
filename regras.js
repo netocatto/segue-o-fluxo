@@ -41,7 +41,10 @@
   // o = { rodadas, tempo, cats:[ids], quem: 'vez'|'tv' }
   R.nova = function (ids, o) {
     var deck = []; (o.cats.length ? o.cats : G.FLUXO_CATS.map(function (c) { return c[0]; })).forEach(function (c) { (G.FLUXO_PERG[c] || []).forEach(function (_, i) { deck.push(c + ':' + i); }); });
-    var P = { ids: ids.slice(), pts: {}, mico: null, r: 0, total: o.rodadas, tempo: o.tempo, quem: o.quem, deck: mistura(deck), vez: -1, n: 0, f: '', q: null, ops: [], resp: {}, ult: null, fim: null, hist: [] };
+    // perguntas já feitas nesta sessão da TV ficam de fora; se acabarem, voltam no fim do monte
+    var fora = o.fora || [], novas = deck.filter(function (x) { return fora.indexOf(x) < 0; }), velhas = deck.filter(function (x) { return fora.indexOf(x) >= 0; });
+    deck = mistura(novas).concat(novas.length >= o.rodadas * 3 ? [] : mistura(velhas));
+    var P = { ids: ids.slice(), pts: {}, mico: null, r: 0, total: o.rodadas, tempo: o.tempo, quem: o.quem, deck: deck, vez: -1, n: 0, f: '', q: null, ops: [], resp: {}, ult: null, fim: null, hist: [] };
     ids.forEach(function (u) { P.pts[u] = 0; }); return P;
   };
   R.perg = function (id) { var p = id.split(':'), l = G.FLUXO_PERG[p[0]]; return l && l[+p[1]] ? { id: id, c: p[0], t: l[+p[1]][0], dic: l[+p[1]][1] || '' } : null; };

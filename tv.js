@@ -30,7 +30,9 @@
     return v;
   }
   function manda() { E.js.forEach(function (j) { if (j.on && !j.bot) T.envia(j.u, visao(j)); }); }
-  function mudou() { if (E.P && E.P.f === 'fim' && E.et === 'jogo') { E.et = 'fim'; E.P.fim.ganhou.forEach(function (u) { var g = acha(u); if (g) g.w++; }); SOM.sfx('fim'); } guarda(); desenha(); manda(); }
+  function vistas() { var v = null; try { v = JSON.parse(localStorage.getItem('sf_vistas')); } catch (e) { } return v && v.cod === Sessao.curto(T.cod) ? v.ids : []; }       // perguntas já feitas nesta sessão (mesmo código da TV)
+  function marcaVista() { var q = E.P && E.P.q; if (!q || !q.id || !T.cod) return; var l = vistas(); if (l.indexOf(q.id) >= 0) return; l.push(q.id); try { localStorage.setItem('sf_vistas', JSON.stringify({ cod: Sessao.curto(T.cod), ids: l.slice(-2000) })); } catch (e) { } }
+  function mudou() { marcaVista();  if (E.P && E.P.f === 'fim' && E.et === 'jogo') { E.et = 'fim'; E.P.fim.ganhou.forEach(function (u) { var g = acha(u); if (g) g.w++; }); SOM.sfx('fim'); } guarda(); desenha(); manda(); }
 
   // ---------- entrar e sair
   function ordena() { E.js.sort(function (a, c) { return (a.bot ? 1000 + a.k : Sessao.ordem(a.u)) - (c.bot ? 1000 + c.k : Sessao.ordem(c.u)); }); }
@@ -47,7 +49,7 @@
   function sala() { E.js = ativos(); E.js.forEach(function (j) { j.joga = false; }); E.et = 'sala'; E.P = null; E.sub = ''; }
   function comeca() {
     E.js = ativos(); if (E.js.length < R.MIN) return; E.js.forEach(function (j) { j.joga = true; });
-    E.P = R.nova(E.js.map(function (j) { return j.u; }), { rodadas: E.cfg.rod, tempo: E.cfg.tempo, cats: E.cfg.cats, quem: E.cfg.quem }); E.et = 'jogo'; nova();
+    E.P = R.nova(E.js.map(function (j) { return j.u; }), { rodadas: E.cfg.rod, tempo: E.cfg.tempo, cats: E.cfg.cats, quem: E.cfg.quem, fora: vistas() }); E.et = 'jogo'; nova();
   }
   function nova() {        // próxima rodada: quem chegou no meio entra agora
     var P = E.P; ativos().forEach(function (j) { if (!j.joga) { R.poe(P, j.u); j.joga = true; } });
