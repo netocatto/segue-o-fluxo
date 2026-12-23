@@ -43,7 +43,7 @@
     if (erro) return T.envia(u, { req: b.req, erro: erro }, true);
     if (!j) { j = { u: u, w: 0, joga: false }; E.js.push(j); } j.b = livreB(oc, b.b); j.nm = nm; j.req = b.req; j.on = true; clearTimeout(some[u]); Sessao.ordem(u); ordena(); mudou();
   }
-  function poeBot() { if (E.js.length >= R.MAX) return; var k = 1; while (acha('robo' + k)) k++; E.js.push({ u: 'robo' + k, k: k, bot: true, on: true, joga: false, w: 0, nm: NOMES_BOT[(k - 1) % NOMES_BOT.length], b: livreB(E.js, ['robo', 'et', 'dino', 'capi'][k % 4]) }); ordena(); }
+  function poeBot() { if (E.js.length >= R.MAX) return; var k = 1; while (acha('robo' + k)) k++; E.js.push({ u: 'robo' + k, k: k, bot: true, on: true, joga: false, w: 0, nm: NOMES_BOT[(k - 1) % NOMES_BOT.length], b: livreB(E.js, ['bip', 'zuzu', 'capi', 'coruja'][k % 4]) }); ordena(); }
   function tiraBot() { var b = bots().pop(); if (b) E.js.splice(E.js.indexOf(b), 1); }
   function presenca(u, sim) { var j = acha(u); if (!j || j.bot) return; clearTimeout(some[u]); if (sim) { j.on = true; return; } some[u] = setTimeout(function () { j.on = false; if (E.et !== 'jogo') E.js = E.js.filter(function (x) { return x.on; }); mudou(); }, 4000); }
   function sala() { E.js = ativos(); E.js.forEach(function (j) { j.joga = false; }); E.et = 'sala'; E.P = null; E.sub = ''; }

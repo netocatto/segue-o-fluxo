@@ -13,7 +13,7 @@ body{background:#04142b;color:#eaf6ff;font-family:Outfit,system-ui,sans-serif;ov
 .onda{position:absolute;left:0;width:200%;height:7rem;bottom:-1rem;fill:rgba(3,16,38,.55);animation:onda 18s linear infinite}.onda.o2{height:5rem;bottom:-1.5rem;fill:rgba(2,10,26,.7);animation-duration:11s;animation-direction:reverse}
 @keyframes onda{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){#mar *{animation:none!important}}
-.rosto{flex:none;display:block;width:3rem;height:3rem;border-radius:50%;background:url(../pizza/img/rostos.webp?v=3) 0 0/1800% 100%}
+.rosto{flex:none;display:block;width:3rem;height:3rem;border-radius:50%;background:url(../turma/rostos.webp?v=1) 0 0/2800% 100%}
 .px{display:block}
 /* sala de espera */
 #entra{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center}
