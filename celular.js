@@ -68,7 +68,7 @@
     else if (v.emp) { c = 'meh'; t = 'Empate no topo'; p = 'Ninguém ganhou ponto nesta rodada.'; }
     else if (v.rot) { c = 'meh'; t = 'Não foi dessa vez'; p = 'A maioria disse: ' + v.rot; }
     else { c = 'meh'; t = 'Cada um para um lado'; p = 'Ninguém ganhou ponto nesta rodada.'; }
-    poe('res' + v.n + v.adm, '<div>' + '<div class="topo"><b>Rodada ' + v.r + ' de ' + v.total + '</b></div><div class="perg">' + esc(v.q) + '</div>' + rede() + '<div class="res ' + c + '"><b>' + esc(t) + '</b><p>' + esc(p) + '</p></div><p class="pts">Você tem ' + v.pts + (v.pts === 1 ? ' ponto' : ' pontos') + (v.mico ? ' e está com o peixe do contra ' + peixe(CONTRA) : '') + '</p>' + admin() + '</div>');
+    poe('res' + v.n + v.adm, '<div>' + '<div class="topo"><b>Rodada ' + v.r + ' de ' + v.total + '</b></div><div class="perg">' + esc(v.q) + '</div>' + rede() + '<div class="res ' + c + '"><b>' + esc(t) + '</b><p>' + esc(p) + '</p>' + (v.micoDe && !v.contra ? '<p>' + esc(v.micoDe) + ' ficou sozinho e pegou o peixe do contra.</p>' : '') + '</div><p class="pts">Você tem ' + v.pts + (v.pts === 1 ? ' ponto' : ' pontos') + (v.mico ? ' e está com o peixe do contra ' + peixe(CONTRA) : '') + '</p>' + admin() + '</div>');
   }
   function relogio() { var e = $('tempo'); if (!e || !v || !v.ate) return; var s = Math.max(0, Math.ceil((v.ate - Date.now()) / 1000)); if (s > 600) s = 0; e.textContent = s + ' s'; e.className = 'tempo' + (s <= 10 ? ' pouco' : ''); }
   setInterval(relogio, 500);
